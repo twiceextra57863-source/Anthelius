@@ -1,0 +1,26 @@
+name: Package Complementary Shader for Android
+
+on:
+  push:
+    branches: [ "**" ]
+  pull_request:
+    branches: [ "**" ]
+  workflow_dispatch:
+
+jobs:
+  build-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Package Shader ZIP
+        run: |
+          zip -r Complementary_Reimagined_Android.zip shaders/ "HOW TO INSTALL.txt" License.txt *.placebo shaderFile_1 shaderFile_2
+
+      - name: Upload Shaderpack Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Complementary_Reimagined_Android
+          path: Complementary_Reimagined_Android.zip
+          retention-days: 90
