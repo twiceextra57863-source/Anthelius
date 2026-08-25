@@ -126,6 +126,28 @@ int max0(int x) {
 float max0(float x) {
     return max(x, 0.0);
 }
+vec2 max0(vec2 x) {
+    return max(x, vec2(0.0));
+}
+vec3 max0(vec3 x) {
+    return max(x, vec3(0.0));
+}
+vec4 max0(vec4 x) {
+    return max(x, vec4(0.0));
+}
+
+vec2 safeNormalize(vec2 v) {
+    float len = length(v);
+    return len > 0.00001 ? v / len : vec2(0.0);
+}
+vec3 safeNormalize(vec3 v) {
+    float len = length(v);
+    return len > 0.00001 ? v / len : vec3(0.0);
+}
+vec4 safeNormalize(vec4 v) {
+    float len = length(v);
+    return len > 0.00001 ? v / len : vec4(0.0);
+}
 int clamp01(int x) {
     return clamp(x, 0, 1);
 }

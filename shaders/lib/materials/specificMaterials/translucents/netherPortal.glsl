@@ -69,7 +69,7 @@ emission = clamp(emission * 120.0, 0.03, 1.2) * 8.0;
             }
         }
 
-        vec4 edgeColor = vec4(normalize(color.rgb), 1.0);
+        vec4 edgeColor = vec4(safeNormalize(color.rgb), 1.0);
         edgeColor.b *= 0.8;
         color = mix(color, edgeColor, edge);
         emission = mix(emission, 5.0, edge);

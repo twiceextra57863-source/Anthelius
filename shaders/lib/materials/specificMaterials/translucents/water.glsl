@@ -9,7 +9,7 @@
 
         #ifdef GBUFFERS_WATER
             translucentMultCalculated = true;
-            translucentMult.rgb = normalize(sqrt2(glColor.rgb));
+            translucentMult.rgb = safeNormalize(sqrt2(glColor.rgb));
             translucentMult.g *= 0.88;
         #endif
 

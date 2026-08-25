@@ -1,6 +1,9 @@
 #shaders/lang/en_us.lang
 
 #Profiles
+profile.ANDROID_FAST=§bAndroid Fast
+profile.ANDROID_BALANCED=§bAndroid Balanced
+profile.ANDROID_ULTRA=§bAndroid Quality
 profile.POTATO=§aPotato
 profile.VERYLOW=§aVery Low
 profile.LOW=§aLow
@@ -206,6 +209,11 @@ option.BLOCK_REFLECT_QUALITY.comment=Adjusts the visual quality of reflections t
 value.BLOCK_REFLECT_QUALITY.0=§aOFF
 value.BLOCK_REFLECT_QUALITY.1=§eLow
 value.BLOCK_REFLECT_QUALITY.3=§cHigh
+
+option.MOBILE_MODE=§bAndroid / Mobile Mode
+option.MOBILE_MODE.comment=Optimizes shaders for Android launchers (PojavLauncher, FoldCraft, etc.) on Mali and Adreno GPUs. Eliminates crashes, black screens, and lag.
+value.MOBILE_MODE.0=§aOFF
+value.MOBILE_MODE.1=§bON
 
 option.SHADOW_QUALITY=Real-Time Shadows
 option.SHADOW_QUALITY.comment=Adjusts the quality of shadows. Every tier further reduces the shadow noise artifacts, §eLow§r and §eVery Low§r use simpler shadow filtering, §eVery Low§r also disables colored shadows, §aOFF§r completely disables shadows and light shafts. §e[*]§r This setting is internally limited at "Low" if you disable the Temporal Filter or enable the Pixelated Shadows setting.
