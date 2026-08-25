@@ -7,7 +7,7 @@
         #else
             vec3 noonClearLightColor = vec3(0.4, 0.75, 1.3); //light shaft color
         #endif
-        vec3 noonClearAmbientColor = pow(skyColor, vec3(0.75)) * 0.85;
+        vec3 noonClearAmbientColor = pow(max0(skyColor), vec3(0.75)) * 0.85;
 
         #ifndef COMPOSITE1
             vec3 sunsetClearLightColor = pow(vec3(0.64, 0.45, 0.3), vec3(1.5 + invNoonFactor)) * 5.0; //ground and cloud color

@@ -38,7 +38,7 @@
             beamPowAfterAltitude *= 1.0 - 0.4 * endFlashFactor;
         #endif
 
-        vec3 beamPurple = normalize(ambientColor * ambientColor * ambientColor) * (2.5 - beamPurpleReducer);
+        vec3 beamPurple = safeNormalize(ambientColor * ambientColor * ambientColor) * (2.5 - beamPurpleReducer);
         vec3 beamOrange = endOrangeCol * (300.0 + 700.0 * beamOrangeIncreaser);
 
         vec2 planeCoordRaw = playerPos.xz + cameraPosition.xz;

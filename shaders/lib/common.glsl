@@ -27,9 +27,29 @@
     #define ANISOTROPIC_FILTER 0 //[0 4 8 16]
     #define ENTITY_SHADOW 1 //[-1 1 2]
 
+    // Mobile / Android GPU Detection & Workarounds
+    #if defined MC_GL_VENDOR_MALI || defined MC_GL_VENDOR_ARM || defined MC_GL_RENDERER_MALI || \
+        defined MC_GL_VENDOR_QUALCOMM || defined MC_GL_RENDERER_ADRENO || defined MC_GL_RENDERER_VIRGL || \
+        defined MC_GL_RENDERER_ZINK || defined MC_GL_RENDERER_POJAV || defined MC_OS_ANDROID || \
+        defined MOBILE_MODE
+        #define IS_ANDROID_OR_MOBILE
+    #endif
+
+    #ifdef IS_ANDROID_OR_MOBILE
+        #ifdef FRAGMENT_SHADER
+            #ifdef GL_FRAGMENT_PRECISION_HIGH
+                precision highp float;
+                precision highp int;
+            #else
+                precision mediump float;
+                precision mediump int;
+            #endif
+        #endif
+    #endif
+
     #define COLORED_LIGHTING 0 //[128 192 256 384 512 768 1024]
     #define WORLD_SPACE_REFLECTIONS -1 //[-1 1]
-    #if defined IRIS_FEATURE_CUSTOM_IMAGES && SHADOW_QUALITY > -1 && !defined MC_OS_MAC && !(defined DH_TERRAIN || defined DH_WATER || defined VOXY_PATCH)
+    #if defined IRIS_FEATURE_CUSTOM_IMAGES && SHADOW_QUALITY > -1 && !defined MC_OS_MAC && !defined IS_ANDROID_OR_MOBILE && !(defined DH_TERRAIN || defined DH_WATER || defined VOXY_PATCH)
         #define COLORED_LIGHTING_INTERNAL COLORED_LIGHTING
         #if COLORED_LIGHTING_INTERNAL > 0
             #define COLORED_LIGHT_SATURATION 100 //[50 55 60 65 70 75 80 85 90 95 100 105 110 115 120 125]

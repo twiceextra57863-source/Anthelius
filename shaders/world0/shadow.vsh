@@ -1,4 +1,4 @@
-#version 400 compatibility
+#version 130
 
 #define VERTEX_SHADER
 #define OVERWORLD

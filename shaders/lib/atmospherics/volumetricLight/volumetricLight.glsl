@@ -29,7 +29,7 @@ vec4 GetVolumetricLight(inout float vlFactor, vec3 translucentMult, float lViewP
             #endif
             vlMult *= vlMultNightModifier;
 
-            vlColor = normalize(pow(vlColor, vec3(1.0 - max0(1.0 - 1.5 * nightFactor) + rainFactor)));
+            vlColor = safeNormalize(pow(max0(vlColor), vec3(1.0 - max0(1.0 - 1.5 * nightFactor) + rainFactor)));
             vlColor *= 0.0766 + 0.0766 * vsBrightness;
         } else {
             vlColorReducer = 1.0 / sqrt(vlColor);
